@@ -1,0 +1,130 @@
+.learning-panel {
+  border: 1px solid var(--line, #2d4236);
+  background: rgba(15, 24, 18, .92);
+  color: var(--paper, #e9f1e8);
+}
+
+.learning-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  padding: 24px;
+  border-bottom: 1px solid var(--line, #2d4236);
+}
+
+.learning-panel h2,
+.learning-panel h3,
+.learning-panel h4,
+.learning-panel p { margin-top: 0; }
+.learning-panel h2 { margin-bottom: 0; font-size: clamp(24px, 3vw, 38px); }
+.learning-panel button { cursor: pointer; }
+.learning-panel button:disabled { cursor: not-allowed; opacity: .48; }
+
+.learning-kicker,
+.learning-progress {
+  color: var(--signal, #e2ff55);
+  font: 700 11px ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+
+.learning-progress { margin-bottom: 0; white-space: nowrap; }
+.learning-step-list,
+.mission-list { list-style: none; margin: 0; padding: 0; }
+.learning-step-list { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line, #2d4236); }
+.learning-step-list li + li { border-left: 1px solid var(--line, #2d4236); }
+
+.learning-step,
+.mission-selector {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.learning-step { display: grid; min-height: 105px; gap: 8px; padding: 16px; }
+.learning-step span,
+.learning-step small,
+.mission-selector span,
+.mission-selector small { color: var(--muted, #95a69b); font: 650 10px ui-monospace, monospace; letter-spacing: .08em; }
+.learning-step.is-active,
+.mission-selector.is-active { background: #1a271f; box-shadow: inset 0 -3px var(--signal, #e2ff55); }
+.learning-step.is-active span { color: var(--signal, #e2ff55); }
+
+.learning-lesson { padding: clamp(24px, 5vw, 56px); }
+.learning-lesson > h3,
+.mission-card > h3 { margin-bottom: 12px; font-size: clamp(27px, 4vw, 48px); letter-spacing: -.025em; }
+.learning-lesson__summary { max-width: 48rem; color: var(--muted, #95a69b); font-size: 17px; line-height: 1.8; }
+.learning-lesson__sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 42px 0; }
+.learning-lesson__sections h4 { padding-top: 15px; border-top: 1px solid var(--copper, #d78d52); }
+.learning-lesson__sections p,
+.learning-terms dd { color: var(--muted, #95a69b); line-height: 1.85; }
+.learning-terms { margin: 20px 0 0; }
+.learning-terms div { padding: 13px 0; border-top: 1px solid var(--line, #2d4236); }
+.learning-terms dt { font-weight: 800; }
+.learning-terms dd { margin: 5px 0 0; font-size: 14px; }
+
+.learning-checkpoint,
+.mission-explanation { padding: 20px; border-left: 3px solid var(--signal, #e2ff55); background: rgba(226, 255, 85, .06); }
+.learning-checkpoint strong,
+.mission-explanation strong { color: var(--signal, #e2ff55); font: 700 11px ui-monospace, monospace; letter-spacing: .12em; }
+.learning-checkpoint p,
+.mission-explanation p { margin: 7px 0 0; line-height: 1.7; }
+
+.learning-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.learning-actions button,
+.mission-load-button,
+.mission-hints button,
+.mission-answer button { padding: 11px 15px; border: 1px solid var(--line, #2d4236); background: #101813; color: inherit; font-weight: 750; }
+.learning-actions .learning-actions__primary,
+.mission-answer button { border-color: var(--signal, #e2ff55); background: var(--signal, #e2ff55); color: #0b100d; }
+
+.mission-layout { display: grid; grid-template-columns: minmax(190px, .32fr) minmax(0, 1fr); }
+.mission-list { border-right: 1px solid var(--line, #2d4236); }
+.mission-list li + li { border-top: 1px solid var(--line, #2d4236); }
+.mission-selector { display: grid; min-height: 132px; gap: 10px; padding: 20px; }
+.mission-selector.is-active { box-shadow: inset 3px 0 var(--signal, #e2ff55); }
+.mission-card { min-width: 0; padding: clamp(24px, 5vw, 56px); }
+.mission-card > p { max-width: 52rem; color: var(--muted, #95a69b); line-height: 1.8; }
+.mission-card > .learning-kicker { color: var(--signal, #e2ff55); }
+
+.mission-cipher { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin: 32px 0; padding: 20px; border: 1px solid var(--copper, #d78d52); background: #1d1813; }
+.mission-cipher span { color: var(--copper, #d78d52); font: 700 11px ui-monospace, monospace; letter-spacing: .12em; }
+.mission-cipher strong { overflow-wrap: anywhere; font: 800 clamp(25px, 4vw, 42px) ui-monospace, monospace; letter-spacing: .16em; }
+.mission-config { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border: solid var(--line, #2d4236); border-width: 1px 0 0 1px; }
+.mission-config div { padding: 14px; border: solid var(--line, #2d4236); border-width: 0 1px 1px 0; }
+.mission-config dt { color: var(--muted, #95a69b); font-size: 11px; }
+.mission-config dd { margin: 5px 0 0; font: 700 14px ui-monospace, monospace; overflow-wrap: anywhere; }
+.mission-focus { margin-top: 22px; }
+.mission-load-button { margin-bottom: 28px; }
+.mission-hints { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line, #2d4236); }
+.mission-hints p { display: grid; grid-template-columns: 72px 1fr; gap: 12px; color: var(--muted, #95a69b); line-height: 1.7; }
+.mission-hints p span { color: var(--copper, #d78d52); font: 700 10px ui-monospace, monospace; }
+.mission-answer { margin-top: 30px; }
+.mission-answer label { display: block; margin-bottom: 8px; font-weight: 800; }
+.mission-answer > div { display: flex; }
+.mission-answer input { min-width: 0; flex: 1; padding: 13px; border: 1px solid var(--line, #2d4236); background: #0b100d; color: inherit; font: 750 18px ui-monospace, monospace; text-transform: uppercase; }
+.mission-feedback { min-height: 1.7em; margin: 10px 0 22px; color: var(--signal, #e2ff55); }
+
+@media (max-width: 850px) {
+  .learning-step-list { grid-template-columns: repeat(3, 1fr); }
+  .learning-step-list li + li { border-left: 0; }
+  .learning-step-list li { border: solid var(--line, #2d4236); border-width: 0 1px 1px 0; }
+  .learning-lesson__sections { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .learning-panel__header { align-items: start; flex-direction: column; }
+  .learning-step-list { grid-template-columns: repeat(2, 1fr); }
+  .learning-step { min-height: 90px; }
+  .mission-layout { grid-template-columns: 1fr; }
+  .mission-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; border-bottom: 1px solid var(--line, #2d4236); }
+  .mission-list li + li { border-top: 0; border-left: 1px solid var(--line, #2d4236); }
+  .mission-selector { min-height: 100px; padding: 12px; }
+  .mission-selector strong { font-size: 12px; }
+  .mission-cipher { align-items: start; flex-direction: column; }
+  .mission-config { grid-template-columns: 1fr; }
+  .mission-answer > div { align-items: stretch; flex-direction: column; gap: 8px; }
+}
+
