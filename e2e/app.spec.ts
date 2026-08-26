@@ -54,3 +54,24 @@ test('物理キーボード入力とモバイル幅での表示が成立する',
     await expect(page.locator('.sim-signal-diagram__mobile-list')).toBeVisible()
   }
 })
+
+test('初見導線、内部12工程、詳細設定、ダブルステップを確認できる', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('暗号機の内側')
+  await expect(page.getByRole('heading', { name: 'このアプリで学べること' })).toBeVisible()
+
+  await page.getByRole('link', { name: 'まず1文字試す' }).click()
+  await page.getByRole('button', { name: 'A キー' }).click()
+  await page.getByRole('button', { name: '内部を見る' }).click()
+  await expect(page.getByRole('heading', { name: '電流の12工程' })).toBeVisible()
+  await expect(page.getByText('1 / 12', { exact: true })).toBeVisible()
+
+  await page.getByRole('button', { name: '詳細設定' }).click()
+  await expect(page.getByRole('heading', { name: '詳細設定', exact: true })).toBeVisible()
+  await expect(page.getByText('設定を変えると履歴とローター位置は初期化されます。')).toBeVisible()
+
+  await page.getByRole('button', { name: /回転/ }).click()
+  await expect(page.getByText('ADV', { exact: true })).toBeVisible()
+  await expect(page.getByText('AEW', { exact: true })).toBeVisible()
+  await expect(page.getByText('BFX', { exact: true })).toBeVisible()
+})

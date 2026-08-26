@@ -1,0 +1,116 @@
+.machine-shell {
+  --machine-ink: #171713;
+  --machine-case: #292820;
+  --machine-case-edge: #0d0e0b;
+  --machine-bakelite: #15120f;
+  --machine-metal: #8d8472;
+  --machine-paper: #e6dec7;
+  --machine-muted: #b9af99;
+  --machine-brass: #a57d43;
+  --machine-copper: #9b5b3d;
+  --machine-lamp-off: #4a3a1e;
+  --machine-lamp-on: #ffd36a;
+  --machine-warning: #a84f3d;
+  min-width: 0;
+  color: var(--machine-paper);
+  font-family: "Noto Serif JP", Georgia, serif;
+}
+
+.machine-shell *, .machine-shell *::before, .machine-shell *::after { box-sizing: border-box; }
+.machine-shell button { font: inherit; }
+.machine-shell button:focus-visible { outline: 3px solid var(--machine-lamp-on); outline-offset: 3px; }
+.machine-shell__header { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 15px; }
+.machine-kicker, .machine-part-heading, .machine-mode-switch, .machine-rotor__slot, .machine-rotor__ring, .machine-guidance__step, .machine-settings dt, .machine-trace__legend, .machine-trace__number, .machine-trace__current { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.machine-kicker { margin: 0 0 9px; color: var(--machine-brass); font-size: 10px; letter-spacing: .12em; }
+.machine-shell h2 { max-width: 20em; margin: 0; color: var(--machine-paper); font-size: clamp(24px, 4vw, 42px); line-height: 1.15; letter-spacing: -.04em; }
+.machine-status { min-height: 24px; margin: 0 0 12px; padding: 8px 12px; border-left: 2px solid var(--machine-brass); background: color-mix(in srgb, var(--machine-case) 84%, transparent); color: var(--machine-muted); font-size: 12px; line-height: 1.6; }
+
+.machine-mode-switch { display: flex; flex: 0 1 auto; border: 1px solid var(--machine-metal); background: var(--machine-bakelite); }
+.machine-mode-switch button { min-width: 86px; padding: 9px 10px 8px; border: 0; border-left: 1px solid color-mix(in srgb, var(--machine-metal) 55%, transparent); background: transparent; color: var(--machine-muted); cursor: pointer; text-align: left; }
+.machine-mode-switch button:first-child { border-left: 0; }
+.machine-mode-switch button:hover { color: var(--machine-paper); background: #302d25; }
+.machine-mode-switch button.is-active { background: var(--machine-brass); color: #17130c; }
+.machine-mode-switch span, .machine-mode-switch small { display: block; }
+.machine-mode-switch span { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.machine-mode-switch small { margin-top: 3px; font-size: 9px; opacity: .8; }
+
+.machine-workspace { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(280px, .72fr); gap: 14px; align-items: start; }
+.machine-body { position: relative; min-width: 0; padding: 19px 18px 25px; border: 7px solid var(--machine-case-edge); border-radius: 6px 6px 12px 12px; background: linear-gradient(145deg, #494538 0%, var(--machine-case) 22%, #211f1a 100%); box-shadow: inset 0 0 0 1px #625d4f, 0 14px 25px #0008; }
+.machine-body::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .16; background-image: repeating-linear-gradient(115deg, transparent 0 8px, #fff 9px 10px, transparent 11px 20px); mix-blend-mode: overlay; }
+.machine-body__screws { position: absolute; z-index: 2; inset: 7px 9px auto; display: flex; justify-content: space-between; }
+.machine-body__screws i, .machine-body__feet i { display: block; width: 9px; aspect-ratio: 1; border: 1px solid #9e967f; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d0b77e 0 10%, #62573e 22% 53%, #1b1b16 60%); box-shadow: 0 1px 3px #000b; }
+.machine-plate { position: relative; z-index: 1; min-width: 0; padding: 17px 15px 16px; border: 1px solid #77705f; background: linear-gradient(155deg, #4a463a, #332f27 47%, #26231d); box-shadow: inset 0 0 0 2px #1b1a15, inset 0 0 23px #0007; }
+.machine-plate__brand { margin: 0 0 15px; color: #c5bda8; font: 700 13px ui-monospace, monospace; letter-spacing: .14em; text-align: center; text-shadow: 1px 1px #16150f; }
+.machine-plate__brand small { margin-left: 8px; color: var(--machine-brass); font-size: 8px; letter-spacing: .08em; }
+.machine-body__feet { position: absolute; z-index: 0; inset: auto 5% -9px; display: flex; justify-content: space-between; }
+
+.machine-rotors, .machine-lampboard, .machine-keyboard, .machine-plugboard { min-width: 0; border: 1px solid #817866; background: color-mix(in srgb, var(--machine-bakelite) 87%, black); box-shadow: inset 0 0 18px #0007; }
+.machine-rotors { padding: 11px 11px 9px; }
+.machine-part-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px; color: var(--machine-brass); font-size: 10px; letter-spacing: .08em; }
+.machine-part-heading small { color: var(--machine-muted); font: 10px "Noto Serif JP", Georgia, serif; letter-spacing: 0; }
+.machine-rotors__bank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.machine-rotor { position: relative; display: grid; justify-items: center; gap: 6px; min-width: 0; padding: 9px 5px 8px; border: 1px solid #574f40; background: linear-gradient(145deg, #28251d, #11100e); }
+.machine-rotor.is-active { border-color: var(--machine-lamp-on); box-shadow: inset 0 0 0 1px var(--machine-lamp-on), 0 0 18px #ffd36a30; }
+.machine-rotor__slot, .machine-rotor__ring { color: var(--machine-muted); font-size: 9px; letter-spacing: .04em; text-align: center; }
+.machine-rotor__window { display: grid; width: min(76px, 80%); aspect-ratio: 1.3; place-items: center; border: 4px solid #928a76; border-radius: 4px; background: #d1c5a7; box-shadow: inset 0 0 0 2px #453f31, inset 0 0 15px #6e6653, 0 4px 7px #000b; }
+.machine-rotor__window-letter { color: #201d16; font: 800 clamp(28px, 5vw, 42px) ui-monospace, monospace; line-height: 1; }
+.machine-rotor__motion { color: var(--machine-lamp-on); font: 700 9px ui-monospace, monospace; }
+.machine-part-marker { position: absolute; top: 4px; right: 5px; color: var(--machine-lamp-on); font: 700 8px ui-monospace, monospace; }
+.machine-rotors__readout { margin: 9px 0 0; color: var(--machine-muted); font: 10px ui-monospace, monospace; text-align: center; }
+.machine-rotors__readout strong { color: var(--machine-paper); letter-spacing: .18em; }
+.machine-reflector { margin-top: 10px; padding: 9px 11px; border: 1px solid #655b4a; background: #201c15; box-shadow: inset 0 0 15px #0008; }.machine-reflector.is-active { border-color: #d0875d; box-shadow: 0 0 18px #9b5b3d40, inset 0 0 15px #0008; }.machine-reflector__core { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 31px; }.machine-reflector__core i { display: block; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #9b5b3d 0 8px, transparent 8px 13px); }.machine-reflector__core strong { display: grid; width: 35px; aspect-ratio: 1; place-items: center; border: 2px solid #b77b57; border-radius: 50%; color: #e4a175; font: 800 15px ui-monospace, monospace; }.machine-reflector__marker { display: block; color: #e4a175; font: 700 9px ui-monospace, monospace; text-align: center; }
+
+.machine-lampboard, .machine-keyboard, .machine-plugboard { margin-top: 10px; padding: 11px; }
+.machine-lampboard.is-active { border-color: var(--machine-lamp-on); box-shadow: 0 0 22px #ffd36a25, inset 0 0 18px #0007; }
+.machine-lampboard__rows, .machine-keyboard__rows { display: grid; gap: 5px; }
+.machine-lampboard__row, .machine-keyboard__row { display: flex; justify-content: center; gap: clamp(3px, 1vw, 8px); }
+.machine-lamp { display: grid; flex: 1 1 0; min-width: 0; max-width: 48px; justify-items: center; gap: 3px; color: #9e9279; font: 700 clamp(9px, 1.4vw, 13px) ui-monospace, monospace; }
+.machine-lamp i { display: block; width: min(30px, 100%); aspect-ratio: 1; border: 2px solid #6f5a31; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #87754b 0 8%, var(--machine-lamp-off) 22% 58%, #1e180f 65%); box-shadow: inset 0 -3px 5px #0008, 0 2px 3px #0008; }
+.machine-lamp.is-lit { color: var(--machine-lamp-on); }
+.machine-lamp.is-lit i { border-color: #ffe4a1; background: radial-gradient(circle at 35% 25%, #fff8d5 0 13%, var(--machine-lamp-on) 35% 65%, #a36924 100%); box-shadow: 0 0 20px #ffd36a, inset 0 -3px 4px #b77a25; }
+.machine-keyboard { border-color: #655b4a; }
+.machine-key { flex: 1 1 0; min-width: 0; max-width: 48px; padding: 0; aspect-ratio: 1; border: 2px solid #766d5b; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #4c4538, #201d17 57%, #0d0d0a); box-shadow: inset 0 0 0 2px #0c0c09, 0 3px 4px #000b; color: var(--machine-paper); cursor: pointer; transition: transform 80ms ease, border-color 100ms ease, background 100ms ease; }
+.machine-key:hover { border-color: var(--machine-lamp-on); }
+.machine-key:active { transform: translateY(3px); }
+.machine-key.is-active { border-color: var(--machine-lamp-on); background: radial-gradient(circle at 35% 25%, #d5a750, #745222 58%, #30200d); color: #fff0bf; box-shadow: 0 0 15px #ffd36a55, inset 0 0 0 2px #39250d; }
+.machine-key span { font: 800 clamp(11px, 2vw, 16px) ui-monospace, monospace; }
+.machine-plugboard__jacks { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; }
+.machine-jack { position: relative; display: grid; justify-items: center; min-width: 0; gap: 3px; color: var(--machine-muted); font: 700 10px ui-monospace, monospace; }
+.machine-jack i { width: min(20px, 100%); aspect-ratio: 1; border: 2px solid #655b4a; border-radius: 50%; background: #090908; box-shadow: inset 0 0 0 3px #1f1c16; }
+.machine-jack.is-connected i { border-color: var(--machine-brass); background: #382713; }
+.machine-jack.is-active { color: var(--machine-lamp-on); }
+.machine-jack.is-active i { border-color: var(--machine-lamp-on); box-shadow: 0 0 12px #ffd36a, inset 0 0 0 3px #604318; }
+.machine-jack span { position: absolute; top: 27px; color: var(--machine-brass); font-size: 7px; white-space: nowrap; }
+.machine-plugboard__caption { margin: 9px 0 0; color: var(--machine-muted); font-size: 10px; text-align: center; }
+.machine-plugboard__caption span { color: var(--machine-brass); font-size: 15px; }
+
+.machine-guidance { display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px 18px; align-items: center; margin-top: 14px; padding: 15px 18px; border: 1px solid var(--machine-brass); background: #211d15; box-shadow: 0 5px 12px #0005; }
+.machine-guidance__step { color: var(--machine-brass); font-size: 10px; letter-spacing: .12em; }
+.machine-guidance strong { color: var(--machine-lamp-on); font: 800 20px ui-monospace, monospace; }
+.machine-guidance p { margin: 0; color: var(--machine-muted); font-size: 12px; line-height: 1.6; }
+.machine-guidance button { padding: 9px 12px; border: 1px solid var(--machine-lamp-on); background: var(--machine-lamp-on); color: #241b0d; cursor: pointer; font-size: 12px; font-weight: 700; }
+
+.machine-trace, .machine-settings { min-width: 0; border: 1px solid #605747; background: #181611; box-shadow: inset 0 0 22px #0008; }
+.machine-trace { max-height: 740px; overflow: auto; }
+.machine-trace__heading, .machine-settings__heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding: 15px 16px 13px; border-bottom: 1px solid #4e483b; }
+.machine-trace h3, .machine-settings h3 { margin: 0; color: var(--machine-paper); font-size: 19px; }
+.machine-trace__heading output { color: var(--machine-lamp-on); font: 800 16px ui-monospace, monospace; }
+.machine-trace__legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #3d382e; color: var(--machine-muted); font-size: 10px; }
+.machine-trace__legend .is-forward { color: var(--machine-lamp-on); }.machine-trace__legend .is-reverse { color: #d0875d; }.machine-trace__legend .is-state { color: #9c9685; }
+.machine-trace__list { margin: 0; padding: 6px 10px 12px; list-style: none; }
+.machine-trace__item { position: relative; display: grid; grid-template-columns: 27px minmax(0, 1fr) auto; gap: 9px; min-height: 51px; padding: 9px 8px 9px 6px; border-left: 2px solid #514a3d; color: var(--machine-muted); }
+.machine-trace__item::before { content: ''; position: absolute; top: 17px; left: -6px; width: 8px; height: 8px; border: 1px solid #8b806c; border-radius: 50%; background: #181611; }
+.machine-trace__item--forward { border-left-style: solid; }.machine-trace__item--reverse { border-left-style: dashed; }.machine-trace__item--none { border-left-style: dotted; }
+.machine-trace__item.is-active { border: 1px solid var(--machine-lamp-on); border-left-width: 3px; background: #362b18; color: var(--machine-paper); }
+.machine-trace__item.is-active::before { left: -7px; border-color: var(--machine-lamp-on); background: var(--machine-lamp-on); box-shadow: 0 0 10px #ffd36a; }
+.machine-trace__number { padding-top: 2px; color: var(--machine-brass); font-size: 10px; }
+.machine-trace__copy { display: grid; min-width: 0; gap: 3px; }.machine-trace__copy strong { overflow-wrap: anywhere; font-size: 12px; }.machine-trace__copy span { color: var(--machine-lamp-on); font: 800 14px ui-monospace, monospace; }.machine-trace__copy small { color: var(--machine-muted); font-size: 10px; }.machine-trace__copy i { color: var(--machine-brass); font-style: normal; }.machine-trace__current { align-self: start; padding: 3px 4px; color: #241b0d; background: var(--machine-lamp-on); font-size: 8px; }.machine-trace__announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.machine-trace--empty { display: grid; min-height: 230px; padding: 25px; place-items: center; color: var(--machine-muted); font-size: 13px; line-height: 1.8; text-align: center; }
+
+.machine-settings { padding-bottom: 15px; }.machine-settings__seal { display: grid; width: 32px; aspect-ratio: 1; place-items: center; border: 1px solid var(--machine-brass); border-radius: 50%; color: var(--machine-brass); font: 700 17px Georgia, serif; }.machine-settings__list { display: grid; gap: 0; margin: 0; padding: 5px 16px; }.machine-settings__list div { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #3d382e; }.machine-settings dt { color: var(--machine-muted); font-size: 10px; }.machine-settings dd { margin: 0; color: var(--machine-paper); font: 700 13px ui-monospace, monospace; text-align: right; }.machine-settings__plugboard { display: grid; gap: 5px; margin: 11px 16px 0; padding: 12px; border: 1px solid #4e483b; }.machine-settings__plugboard span { color: var(--machine-muted); font: 10px ui-monospace, monospace; }.machine-settings__plugboard strong { color: var(--machine-brass); font: 700 12px ui-monospace, monospace; overflow-wrap: anywhere; }.machine-settings__note { margin: 12px 16px 0; color: var(--machine-muted); font-size: 11px; line-height: 1.7; }
+
+.machine-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }.machine-overlay__wire { position: absolute; display: block; height: 1px; transform-origin: left center; opacity: .65; }.machine-overlay__wire--forward { top: 50%; left: 5%; width: 90%; transform: rotate(-14deg); background: var(--machine-lamp-on); box-shadow: 0 0 7px var(--machine-lamp-on); }.machine-overlay__wire--reverse { top: 55%; left: 5%; width: 90%; transform: rotate(14deg); background: repeating-linear-gradient(90deg, #d0875d 0 10px, transparent 10px 16px); }.machine-overlay__tag { position: absolute; padding: 3px 5px; background: #17130ee8; color: var(--machine-lamp-on); font: 700 9px ui-monospace, monospace; }.machine-overlay__tag--input { top: 34%; left: 5%; }.machine-overlay__tag--reflector { top: 47%; left: 44%; color: #d0875d; }.machine-overlay__tag--output { top: 63%; right: 5%; color: #d0875d; }
+
+@media (max-width: 860px) { .machine-workspace { grid-template-columns: 1fr; }.machine-trace { max-height: none; }.machine-guidance { grid-template-columns: auto 1fr; }.machine-guidance p { grid-column: 1 / -1; }.machine-guidance button { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 520px) { .machine-shell__header { display: grid; gap: 14px; }.machine-mode-switch { width: 100%; }.machine-mode-switch button { flex: 1; min-width: 0; }.machine-mode-switch span { font-size: 11px; }.machine-body { padding: 15px 9px 20px; border-width: 5px; }.machine-plate { padding-inline: 8px; }.machine-part-heading { align-items: start; flex-direction: column; gap: 3px; }.machine-rotors { padding-inline: 7px; }.machine-rotors__bank { gap: 4px; }.machine-rotor__window { width: min(76px, 100%); border-width: 3px; }.machine-jack span { display: none; }.machine-plugboard__jacks { gap: 2px; }.machine-guidance { grid-template-columns: 1fr; gap: 7px; padding: 13px; }.machine-guidance p, .machine-guidance button { grid-column: auto; }.machine-guidance strong { font-size: 18px; }.machine-settings__list div { grid-template-columns: 1fr; gap: 5px; }.machine-settings dd { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .machine-shell *, .machine-shell *::before, .machine-shell *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }.machine-key:active { transform: none; } }

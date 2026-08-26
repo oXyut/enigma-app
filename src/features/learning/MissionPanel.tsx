@@ -59,7 +59,7 @@ export function MissionPanel({
     }
 
     if (!isCorrectMissionAnswer(mission, answer)) {
-      setFeedback('まだ一致していません。設定を初期位置へ戻し、暗号文を先頭から処理してください。')
+      setFeedback('まだ一致していません。設定を初期位置へ戻し、入力列を先頭から処理してください。')
       return
     }
 
@@ -103,9 +103,25 @@ export function MissionPanel({
           <h3>{mission.title}</h3>
           <p>{mission.objective}</p>
 
-          <div className="mission-cipher" aria-label={`暗号文 ${mission.ciphertext.split('').join(' ')}`}>
-            <span>CIPHERTEXT</span>
+          <div className="mission-cipher" aria-label={`入力列 ${mission.ciphertext.split('').join(' ')}`}>
+            <div>
+              <span>INPUT COLUMN / 入力列</span>
+              <small>指定された列を機械へ入力</small>
+            </div>
             <strong>{mission.ciphertext}</strong>
+          </div>
+
+          <div className="mission-machine-strip" aria-label="ミッション設定と機械部品の対応">
+            <div className="mission-machine-strip__header">
+              <p className="learning-kicker">SETUP CARD / MACHINE POSITIONS</p>
+              <span>指定設定を部品へ取り付ける</span>
+            </div>
+            <div className="mission-machine-strip__parts">
+              <div><span>INPUT / 入口</span><strong>プラグボード</strong><small>前面左</small></div>
+              <div><span>ROTATION / 回転</span><strong>ローター</strong><small>中央・左 / 中 / 右</small></div>
+              <div><span>RETURN / 反転</span><strong>反転ローター</strong><small>中央奥</small></div>
+              <div><span>OUTPUT / 出口</span><strong>ランプ盤</strong><small>前面右</small></div>
+            </div>
           </div>
 
           <dl className="mission-config" aria-label="使用する機械設定">
@@ -137,7 +153,7 @@ export function MissionPanel({
           </section>
 
           <form className="mission-answer" onSubmit={submitAnswer} noValidate>
-            <label htmlFor={`mission-answer-${mission.id}`}>復号した平文</label>
+            <label htmlFor={`mission-answer-${mission.id}`}>出力列を入力</label>
             <div>
               <input
                 id={`mission-answer-${mission.id}`}
@@ -145,6 +161,7 @@ export function MissionPanel({
                 onChange={(event) => setAnswer(event.target.value.toUpperCase())}
                 autoComplete="off"
                 inputMode="text"
+                aria-label="復号した平文"
                 aria-describedby={`mission-feedback-${mission.id}`}
                 placeholder="A〜Zで入力"
               />
